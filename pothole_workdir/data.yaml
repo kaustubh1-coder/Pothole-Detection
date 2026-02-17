@@ -1,0 +1,6 @@
+train: c:\Users\HP\OneDrive\Desktop\Jupyter\ML Project 2\pothole_workdir\dataset/images/train
+val:   c:\Users\HP\OneDrive\Desktop\Jupyter\ML Project 2\pothole_workdir\dataset/images/val
+test:  c:\Users\HP\OneDrive\Desktop\Jupyter\ML Project 2\pothole_workdir\dataset/images/test
+
+nc: 1
+names: ['pothole']

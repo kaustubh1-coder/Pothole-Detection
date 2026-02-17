@@ -1,0 +1,6 @@
+pothole_dataset.zip 
+*.zip 
+data/ 
+dataset/ 
+__pycache__/ 
+.ipynb_checkpoints/ 

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pothole Severity Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Simple modern styling -->
+  <style>
+    :root {
+      --bg-grad-1: #141e30;
+      --bg-grad-2: #243b55;
+      --card-bg: rgba(15, 23, 42, 0.96);
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --text-main: #f5f5f5;
+      --text-muted: #9ca3af;
+      --accent: #22c55e;
+      --accent-2: #2563eb;
+      --low: #4ade80;
+      --med: #facc15;
+      --high: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 24px 28px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      font-size: 1.6rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title-badge {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Upload panel */
+    .panel {
+      background: radial-gradient(circle at top left,
+                  rgba(37, 99, 235, 0.18),
+                  rgba(15, 23, 42, 0.9));
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(75, 85, 99, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .upload-area {
+      margin-top: 6px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 2px dashed rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .upload-area strong {
+      font-size: 0.95rem;
+    }
+
+    .upload-area span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    input[type="file"] {
+      display: block;
+      margin-top: 8px;
+      color: #e5e7eb;
+      font-size: 0.86rem;
+    }
+
+    button[type="submit"] {
+      margin-top: 12px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(to right, var(--accent), #16a34a);
+      color: #f9fafb;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(22, 163, 74, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.1s ease;
+    }
+
+    button[type="submit"]:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(22, 163, 74, 0.55);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 18px rgba(22, 163, 74, 0.4);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .error {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      font-size: 0.84rem;
+    }
+
+    /* Result area */
+    .result-wrapper {
+      background: radial-gradient(circle at top right,
+                  rgba(236, 72, 153, 0.22),
+                  rgba(15, 23, 42, 0.9));
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(75, 85, 99, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .result-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      font-size: 0.8rem;
+      color: #d1d5db;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Summary stats + legend */
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      min-width: 90px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .stat-value.high { color: var(--high); }
+    .stat-value.medium { color: var(--med); }
+    .stat-value.low { color: var(--low); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+    .dot.low { background: var(--low); }
+    .dot.medium { background: var(--med); }
+    .dot.high { background: var(--high); }
+
+    .danger-banner {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      background: linear-gradient(
+        120deg,
+        rgba(127, 29, 29, 0.35),
+        rgba(24, 24, 27, 0.9)
+      );
+      color: #fee2e2;
+    }
+
+    .danger-icon {
+      font-size: 1rem;
+      line-height: 1;
+      margin-top: 1px;
+    }
+
+    .result-image {
+      margin-top: 6px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: #020617;
+    }
+
+    .result-image img {
+      width: 100%;
+      display: block;
+      max-height: 420px;
+      object-fit: contain;
+    }
+
+    .no-detections {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+      font-style: italic;
+    }
+
+    /* Table */
+    .table-wrapper {
+      margin-top: 10px;
+      max-height: 230px;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(75, 85, 99, 0.9);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    th, td {
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(31, 41, 55, 0.98);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.76rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(15, 23, 42, 0.93);
+    }
+
+    tr:hover td {
+      background: rgba(30, 64, 175, 0.35);
+    }
+
+    .badge-low {
+      color: var(--low);
+      font-weight: 600;
+    }
+
+    .badge-medium {
+      color: var(--med);
+      font-weight: 600;
+    }
+
+    .badge-high {
+      color: var(--high);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .footer-text {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="title">
+          Pothole Severity Detector
+          <span class="title-badge">YOLOv8 + MiDaS</span>
+        </div>
+        <div class="subtitle">
+          Upload a road image to detect potholes and estimate their severity (low / medium / high),
+          using depth and area–based scoring.
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Left: upload panel -->
+      <div class="panel">
+        <h2>1. Upload road image</h2>
+        <form method="post" enctype="multipart/form-data">
+          <div class="upload-area">
+            <strong>Choose an image file</strong>
+            <span>Accepted formats: .jpg, .jpeg, .png, .bmp</span>
+            <input type="file" name="image" accept="image/*" required>
+          </div>
+          <button type="submit">Detect potholes</button>
+          <div class="hint">
+            Tip: Use clear road images taken from a car dashboard / CCTV / drone for best results.
+          </div>
+          {% if error %}
+            <div class="error">{{ error }}</div>
+          {% endif %}
+        </form>
+      </div>
+
+      <!-- Right: results -->
+      <div class="result-wrapper">
+        <div class="result-header">
+          <div class="result-title">2. Detection result</div>
+          <div class="result-meta">
+            <span class="pill">
+              <span class="pill-dot"></span>
+              Inference runs on server (YOLOv8 + MiDaS)
+            </span>
+          </div>
+        </div>
+
+        {% if result_image %}
+          {# ---- SUMMARY + LEGEND ---- #}
+          {% if detections and num_detections > 0 %}
+            {% set worst = detections[0].severity %}
+            <div class="summary-row">
+              <div class="stats">
+                <div class="stat-pill">
+                  <div class="stat-label">Detections</div>
+                  <div class="stat-value">{{ num_detections }}</div>
+                </div>
+
+                <div class="stat-pill">
+                  <div class="stat-label">Most severe</div>
+                  <div class="stat-value
+                    {% if worst == 'high' %}high
+                    {% elif worst == 'medium' %}medium
+                    {% else %}low
+                    {% endif %}">
+                    {{ worst|upper }}
+                  </div>
+                </div>
+
+                <div class="stat-pill">
+                  <div class="stat-label">Top severity score</div>
+                  <div class="stat-value">
+                    {% if detections[0].severity_score is defined %}
+                      {{ '%.1f'|format(detections[0].severity_score) }}
+                    {% else %}
+                      –
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="legend">
+                <div class="legend-item">
+                  <span class="dot low"></span><span>Low</span>
+                </div>
+                <div class="legend-item">
+                  <span class="dot medium"></span><span>Medium</span>
+                </div>
+                <div class="legend-item">
+                  <span class="dot high"></span><span>High</span>
+                </div>
+              </div>
+            </div>
+
+            {% if worst == 'high' %}
+            <div class="danger-banner">
+              <span class="danger-icon">⚠️</span>
+              <span>
+                High-severity potholes detected. This road segment may pose a serious safety
+                risk for vehicles and two-wheelers. Consider prioritising maintenance.
+              </span>
+            </div>
+            {% endif %}
+          {% endif %}
+
+          <div class="result-image">
+            <img src="{{ url_for('static', filename=result_image) }}" alt="Detection result">
+          </div>
+
+          {% if num_detections == 0 %}
+            <div class="no-detections">
+              No potholes detected above the confidence threshold. Try another image or retrain with more data.
+            </div>
+          {% endif %}
+
+          {% if detections and num_detections > 0 %}
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Severity</th>
+                    <th>Severity score</th>
+                    <th>Confidence</th>
+                    <th>Depth (approx)</th>
+                    <th>Area (relative)</th>
+                    <th>BBox [x1, y1, x2, y2]</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for d in detections %}
+                  <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                      {% if d.severity == 'low' %}
+                        <span class="badge-low">LOW</span>
+                      {% elif d.severity == 'medium' %}
+                        <span class="badge-medium">MEDIUM</span>
+                      {% elif d.severity == 'high' %}
+                        <span class="badge-high">HIGH</span>
+                      {% else %}
+                        {{ d.severity }}
+                      {% endif %}
+                    </td>
+
+                    <td>
+                      {% if d.severity_score is defined %}
+                        {{ '%.1f'|format(d.severity_score) }}
+                      {% else %}
+                        –
+                      {% endif %}
+                    </td>
+
+                    <td>{{ '%.2f'|format(d.conf) }}</td>
+
+                    <td>
+                      {% if d.depth is not none %}
+                        {{ '%.1f'|format(d.depth) }}
+                      {% else %}
+                        –
+                      {% endif %}
+                    </td>
+
+                    <td>{{ '%.4f'|format(d.area) }}</td>
+                    <td class="mono">{{ d.bbox }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        {% else %}
+          <div class="no-detections">
+            No image uploaded yet. Choose a file on the left and click <b>Detect potholes</b>.
+          </div>
+        {% endif %}
+
+        <div class="footer-text">
+          Built with Flask · YOLOv8 · MiDaS · PyTorch · Custom severity scoring
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

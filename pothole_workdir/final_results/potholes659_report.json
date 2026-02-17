@@ -1,0 +1,41 @@
+[
+  {
+    "bbox": [
+      144,
+      173,
+      213,
+      228
+    ],
+    "conf": 0.5967456102371216,
+    "depth": null,
+    "area": 0.023718749999999855,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      340,
+      0,
+      399,
+      48
+    ],
+    "conf": 0.37195318937301636,
+    "depth": null,
+    "area": 0.01769999999999989,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      86,
+      188,
+      134,
+      234
+    ],
+    "conf": 0.25680065155029297,
+    "depth": null,
+    "area": 0.013799999999999915,
+    "severity": "low",
+    "severity_score": 0.0
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "bbox": [
+      142,
+      45,
+      213,
+      64
+    ],
+    "conf": 0.666509747505188,
+    "depth": null,
+    "area": 0.014840484048404677,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      191,
+      132,
+      237,
+      183
+    ],
+    "conf": 0.5696732997894287,
+    "depth": null,
+    "area": 0.025808580858085524,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      3,
+      41,
+      109,
+      125
+    ],
+    "conf": 0.5669547915458679,
+    "depth": null,
+    "area": 0.09795379537953687,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      221,
+      65,
+      280,
+      80
+    ],
+    "conf": 0.36331692337989807,
+    "depth": null,
+    "area": 0.009735973597359629,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      240,
+      100,
+      282,
+      128
+    ],
+    "conf": 0.32872721552848816,
+    "depth": null,
+    "area": 0.012937293729372794,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      0,
+      26,
+      55,
+      41
+    ],
+    "conf": 0.2871524393558502,
+    "depth": null,
+    "area": 0.009075907590758976,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      3,
+      161,
+      39,
+      190
+    ],
+    "conf": 0.2399030178785324,
+    "depth": null,
+    "area": 0.011485148514851358,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      101,
+      234,
+      142,
+      257
+    ],
+    "conf": 0.23522672057151794,
+    "depth": null,
+    "area": 0.010374037403740259,
+    "severity": "low",
+    "severity_score": 0.0
+  }
+]

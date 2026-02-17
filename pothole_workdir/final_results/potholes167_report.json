@@ -1,0 +1,80 @@
+[
+  {
+    "bbox": [
+      176,
+      184,
+      255,
+      220
+    ],
+    "conf": 0.8694328665733337,
+    "depth": null,
+    "area": 0.01778611632270158,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      327,
+      231,
+      414,
+      288
+    ],
+    "conf": 0.8222023248672485,
+    "depth": null,
+    "area": 0.031013133208254967,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      241,
+      160,
+      284,
+      180
+    ],
+    "conf": 0.7893012762069702,
+    "depth": null,
+    "area": 0.005378361475922419,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      308,
+      185,
+      417,
+      211
+    ],
+    "conf": 0.696776807308197,
+    "depth": null,
+    "area": 0.01772357723577225,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      176,
+      126,
+      209,
+      137
+    ],
+    "conf": 0.21705524623394012,
+    "depth": null,
+    "area": 0.002270168855534695,
+    "severity": "low",
+    "severity_score": 0.0
+  },
+  {
+    "bbox": [
+      314,
+      107,
+      357,
+      119
+    ],
+    "conf": 0.20794014632701874,
+    "depth": null,
+    "area": 0.003227016885553451,
+    "severity": "low",
+    "severity_score": 0.0
+  }
+]
